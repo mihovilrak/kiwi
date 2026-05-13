@@ -1,6 +1,6 @@
 # kiwi
 
-CLI tools that delegate I/O-heavy tasks from Claude Code to Kimi K2.5 (Moonshot AI), saving your weekly token quota for work that actually needs Claude's reasoning.
+CLI tools that delegate I/O-heavy tasks from Claude Code to Kimi K2.5 (Moonshot AI), saving your tokens quota for work that actually needs Claude's reasoning.
 
 **Rule: Claude = thinking. Kimi = I/O.**
 
@@ -196,5 +196,4 @@ kiwi/
 ## Notes
 
 - **Thinking model budget:** Kimi K2.5 uses internal chain-of-thought tokens that count against `max_tokens`. `ask-kiwi` uses `max_tokens=8192`; `kiwi-write` uses `16384`. If responses come back empty, this is why — the model spent its budget on reasoning.
-- **Nuitka / compilation:** Not useful here. Every call waits on a network round-trip (2–30 s). Python startup is ~100 ms. Compiling saves nothing measurable.
 - **Other cheap models:** The pattern works with any OpenAI-compatible API. Swap `base_url` and `model` in the scripts to use DeepSeek, Qwen, Gemini Flash, or Llama via Groq/Together.
